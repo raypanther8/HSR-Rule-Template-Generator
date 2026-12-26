@@ -1,0 +1,22 @@
+/* 規則範本產生器：僅放此頁專用的樣式，其餘沿用 style.css */
+.overlay-head a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.rule-top .rule-hint { min-height: 1.2em; }
+.gen-out { margin-top: 6px; }
+.gen-out::before { content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 1px; background: var(--gold-line); pointer-events: none; }
+.gen-outs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.gen-out-col h3 { margin-bottom: 6px; font-size: 1rem; font-weight: 500; color: var(--gold); }
+.gen-out-col code, .rule-hint code { margin-left: 4px; font-size: .85em; color: var(--muted); background: rgba(255, 255, 255, .08); padding: 0 .3em; border-radius: 4px; }
+.gen-text { min-height: 15em; resize: vertical; white-space: pre; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; line-height: 1.5; }
+.gen-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.gen-btns .btn:disabled { opacity: .4; cursor: not-allowed; }
+.gen-problems { min-height: 1.3em; margin-top: 8px; font-size: .88rem; color: var(--danger); }
+.field-warn { color: #f2b705 !important; }
+@media (max-width: 860px) { .gen-outs { grid-template-columns: 1fr; } }
+.rule-top { align-items: start; }
+.rule-top .rule-field { align-content: start; }
+
+/* 資料來源列 */
+.gen-source { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; padding: 0 16px 10px; font-size: .88rem; color: var(--muted); }
+.gen-source code { max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 .4em; font-size: .9em; color: var(--text); background: rgba(255, 255, 255, .08); border-radius: 4px; }
+.gen-status { color: var(--gold); }
+.gen-status.is-bad { color: var(--danger); }
