@@ -1,4 +1,4 @@
-// 規則編輯介面：外觀與操作與編隊器的「組合規則設定」相同（樣式來自 css/style.css）。
+// 規則編輯介面：外觀與操作與編隊器的「陣容規則設定」相同（樣式來自 css/style.css）。
 import { D, iconUrl } from './data.js';
 import { createFilter, applyFilter, sortChars } from './filters.js';
 import { $, el, modal } from './dom.js';
@@ -61,21 +61,31 @@ function iconImg(it) {
   return img;
 }
 
+function starIcons(n, label) { // 星級以 icons/UI/star.png 重複 n 次表示（圖檔來自編隊器網站）；缺圖時退回文字 ★
+  const wrap = el('span', { class: 'stars', title: label });
+  wrap.setAttribute('role', 'img');
+  wrap.setAttribute('aria-label', label);
+  for (let i = 0; i < n; i++) {
+    const img = el('img', { class: 'opt-star', alt: '', draggable: false });
+    img.addEventListener('error', () => img.replaceWith(el('span', { class: 'star-fb', textContent: '★' })), { once: true });
+    img.src = iconUrl('UI/star.png');
+    wrap.append(img);
+  }
+  return wrap;
+}
+
+/** 收合時的標題：標籤文字＋已選條件數量，例如「屬性 (3)」 */
 function updateSummary(box, filter, key, items) {
-  const picked = items.filter((it) => filter[key].has(it.value ?? it.name));
-  const sum = el('span', { class: 'ms-sum' }, box.dataset.label);
-  const withIcon = picked.filter((it) => it.icon);
-  withIcon.slice(0, 4).forEach((it) => sum.append(iconImg(it)));
-  if (picked.length && (picked.length > 4 || !withIcon.length)) sum.append(` (${picked.length})`);
-  $('summary', box).replaceChildren(sum);
-  box.classList.toggle('has-value', picked.length > 0);
+  const n = items.filter((it) => filter[key].has(it.value ?? it.name)).length;
+  $('summary', box).replaceChildren(el('span', { class: 'ms-sum', textContent: box.dataset.label + (n ? ` (${n})` : '') }));
+  box.classList.toggle('has-value', n > 0);
 }
 
 function buildFilterBar(host, filter, onChange) {
   const text = el('input', { class: 'field', type: 'search', placeholder: '文字搜尋', autocomplete: 'off' });
   text.setAttribute('aria-label', '文字搜尋');
   text.addEventListener('input', () => { filter.text = text.value; onChange(); });
-  const rarityItems = [...new Set(D.chars.map((c) => c.rarity).filter((r) => r > 0))].sort((a, b) => b - a).map((r) => ({ name: `${r} 星`, value: r }));
+  const rarityItems = [...new Set(D.chars.map((c) => c.rarity).filter((r) => r > 0))].sort((a, b) => b - a).map((r) => ({ name: `${r} 星`, value: r, stars: r }));
   const groups = [['命途', D.paths, 'paths'], ['屬性', D.elements, 'elements'], ['星級', rarityItems, 'rarities']];
   const boxes = groups.map(([label, items, key]) => {
     const box = el('details', { class: 'ms', dataset: { label } }, el('summary'), el('div', { class: 'ms-menu' }));
@@ -84,8 +94,8 @@ function buildFilterBar(host, filter, onChange) {
       const cb = el('input', { type: 'checkbox', value });
       cb.addEventListener('change', () => { filter[key][cb.checked ? 'add' : 'delete'](value); updateSummary(box, filter, key, items); onChange(); });
       const lab = el('label', {}, cb);
-      if (it.icon) lab.append(iconImg(it));
-      lab.append(el('span', { textContent: it.name }));
+      if (it.stars) lab.append(starIcons(it.stars, it.name));
+      else { if (it.icon) lab.append(iconImg(it)); lab.append(el('span', { textContent: it.name })); }
       return lab;
     }));
     box.addEventListener('toggle', () => { if (box.open) boxes.forEach((o) => { if (o !== box) o.open = false; }); });
