@@ -20,3 +20,13 @@
 .gen-source code { max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 .4em; font-size: .9em; color: var(--text); background: rgba(255, 255, 255, .08); border-radius: 4px; }
 .gen-status { color: var(--gold); }
 .gen-status.is-bad { color: var(--danger); }
+
+/* 角色挑選視窗：固定位置與大小（篩選結果多寡不會讓視窗跳動），角色格在視窗內部捲動 */
+.modal.modal-fixed { width: min(960px, 94vw); height: min(680px, 90vh); }
+.modal-fixed #modal-form { height: 100%; max-height: none; }
+.modal-fixed .modal-body { display: flex; flex-direction: column; overflow: hidden; }
+.modal-fixed .filters, .modal-fixed .picker-count { flex: none; }
+.modal-fixed .picker-grid { flex: 1 1 0; min-height: 0; max-height: none; align-content: start; padding: 8px; }
+/* 被選擇的角色：與編隊器中「已編隊」角色相同的青色外框 */
+.char.is-picked { outline: 2px solid var(--cyan); outline-offset: -2px; box-shadow: 0 0 12px rgba(55, 214, 240, .55); }
+.char.is-picked::after { background: var(--cyan); color: #04212a; }

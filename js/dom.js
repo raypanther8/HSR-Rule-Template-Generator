@@ -29,9 +29,10 @@ export function toast(msg) {
  * 通用對話框。actions: [{ label, value, cls?, validate?() }]（最後一顆為主要按鈕，Enter 觸發）
  * 回傳 Promise<被按下按鈕的 value>；按 Esc 回傳 null。
  */
-export function modal({ title, body, actions, wide = false, footer = null }) {
+export function modal({ title, body, actions, wide = false, fixed = false, footer = null }) {
   const dlg = $('#modal');
   dlg.classList.toggle('modal-wide', wide);
+  dlg.classList.toggle('modal-fixed', fixed); // fixed：固定大小的視窗（內容在內部捲動），不隨內容變動
   $('#modal-title').textContent = title;
   $('#modal-body').replaceChildren(...[].concat(body ?? []));
   const bar = $('#modal-actions');

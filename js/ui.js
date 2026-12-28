@@ -129,7 +129,7 @@ export function pickCharacters(title, initial) {
   buildFilterBar(host, filter, draw);
   draw();
   return modal({
-    title, wide: true, body: [host, count, grid],
+    title, wide: true, fixed: true, body: [host, count, grid],
     actions: [{ label: '取消', value: null }, { label: '確定', cls: 'btn-gold', get value() { return [...sel]; } }],
   });
 }
