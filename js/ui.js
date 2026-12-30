@@ -174,8 +174,7 @@ export function renderRules(draft) {
   toggleGrid('#rule-paths', D.paths, r.bannedPaths, 'bannedPaths');
   chipArea('#rule-trial', r.trial, 'trial');
   chipArea('#rule-exempt', r.exempt, 'exempt');
-  $('#rule-template').replaceChildren(el('option', { value: '', textContent: '選擇範本…' }),
-    ...D.templates.map((t, i) => el('option', { value: String(i), textContent: t.name, title: t.description })));
+  $('#rule-template').value = ''; // 範本搜尋框（載入範本後清空）
 }
 
 /** 處理規則區的按鈕操作並修改草稿。回傳 true 表示草稿已變動，呼叫端需重繪 */

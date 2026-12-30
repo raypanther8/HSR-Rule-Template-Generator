@@ -28,9 +28,13 @@
           <label class="rule-field"><span>範本名稱</span>
             <input type="text" id="rule-name" class="field" maxlength="40" autocomplete="off">
           </label>
-          <label class="rule-field"><span>載入現有範本（選擇後載入到下方編輯）</span>
-            <select id="rule-template" class="field" aria-label="現有範本"></select>
-          </label>
+          <div class="rule-field"><label for="rule-template">載入現有範本（選擇後載入到下方編輯）</label>
+            <div class="combo" id="rule-template-combo">
+              <input type="text" id="rule-template" class="field" placeholder="選擇範本…（可輸入文字搜尋）" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rule-template-list">
+              <button type="button" class="combo-btn" tabindex="-1" aria-label="展開範本清單">▾</button>
+              <ul class="combo-list" id="rule-template-list" role="listbox" hidden></ul>
+            </div>
+          </div>
           <label class="rule-field"><span>檔名（存放於編隊器 repo 的 data/rule_templates/）</span>
             <input type="text" id="gen-file" class="field" placeholder="例如 max-2-uses.json" autocomplete="off" spellcheck="false">
             <small id="gen-file-note" class="rule-hint"></small>

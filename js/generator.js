@@ -4,6 +4,7 @@ import { D, loadData, loadIndex, normalizeBase } from './data.js';
 import { defaultRules } from './storage.js';
 import { renderRules, handleRuleAction } from './ui.js';
 import { $, $$, el, toast, modal, fieldGroup } from './dom.js';
+import { createCombo } from './combo.js';
 
 const BASE_KEY = 'hsr-gen:base';
 const INDEX_FILE = 'rule_template_index.json';
@@ -154,14 +155,17 @@ function bind() {
   });
   $('#rule-max').addEventListener('change', render);
   $('#rule-unlimited').addEventListener('change', (e) => { draft.rules.unlimited = e.target.checked; render(); });
-  $('#rule-template').addEventListener('change', (e) => { // 載入現有範本到編輯區（含名稱、檔名、說明）
-    const t = D.templates[Number(e.target.value)];
-    if (!t) return;
-    draft = { name: t.name, rules: clone(t.rules) };
-    meta = { file: t.file ?? '', description: t.description ?? '' };
-    fillMeta();
-    render();
-    toast('已載入範本');
+  createCombo($('#rule-template-combo'), { // 載入現有範本到編輯區（含名稱、檔名、說明）：下拉選擇或輸入文字搜尋
+    items: () => D.templates.map((t) => ({ label: t.name, title: t.description })),
+    onPick: (i) => {
+      const t = D.templates[i];
+      if (!t) return;
+      draft = { name: t.name, rules: clone(t.rules) };
+      meta = { file: t.file ?? '', description: t.description ?? '' };
+      fillMeta();
+      render();
+      toast('已載入範本');
+    },
   });
   const copy = (id) => async () => toast((await copyText($('#' + id).value, $('#' + id))) ? '已複製' : '無法自動複製，請手動選取文字');
   $('#gen-copy-json').addEventListener('click', copy('gen-json'));
